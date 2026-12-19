@@ -1,0 +1,89 @@
+---
+import { Sun, Moon, Monitor } from "@lucide/astro";
+---
+
+<div class="theme-toggle" role="group" aria-label="Color theme">
+  <button type="button" data-mode="light" aria-label="Light theme" title="Light">
+    <Sun size={16} />
+  </button>
+
+  <button type="button" data-mode="dark" aria-label="Dark theme" title="Dark">
+    <Moon size={16} />
+  </button>
+
+  <button type="button" data-mode="system" aria-label="System theme" title="System">
+    <Monitor size={16} />
+  </button>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    ".theme-toggle button"
+  );
+
+  function setTheme(mode: string) {
+    if (mode === "system") {
+      delete document.documentElement.dataset.theme;
+    } else {
+      document.documentElement.dataset.theme = mode;
+    }
+
+    try {
+      localStorage.setItem("theme", mode);
+    } catch {}
+
+    buttons.forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.mode === mode)
+      );
+    });
+  }
+
+  let savedTheme = "system";
+
+  try {
+    const stored = localStorage.getItem("theme");
+
+    if (stored && ["light", "dark", "system"].includes(stored)) {
+      savedTheme = stored;
+    }
+  } catch {}
+
+  setTheme(savedTheme);
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setTheme(button.dataset.mode ?? "system");
+    });
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    transition: background var(--transition);
+  }
+
+  button:hover,
+  button[aria-pressed="true"] {
+    background: var(--hover);
+    color: var(--foreground);
+  }
+</style>

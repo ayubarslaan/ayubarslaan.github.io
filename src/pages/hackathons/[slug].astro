@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import HackathonDetail from "../../components/sections/HackathonDetail.astro";
+
+import { hackathons } from "../../data/hackathons";
+import type { Hackathon } from "../../data/hackathons";
+
+export function getStaticPaths() {
+  return hackathons.map((hackathon) => ({
+    params: {
+      slug: hackathon.slug,
+    },
+    props: {
+      hackathon,
+    },
+  }));
+}
+
+interface Props {
+  hackathon: Hackathon;
+}
+
+const { hackathon } = Astro.props;
+---
+
+<BaseLayout title={`${hackathon.name} — Mohd Arslaan Ayub`}>
+  <Header />
+
+  <main class="container">
+    <HackathonDetail hackathon={hackathon} />
+  </main>
+</BaseLayout>

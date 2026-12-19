@@ -1,0 +1,65 @@
+---
+import { hackathons } from "../../data/hackathons";
+---
+
+<section class="hackathons" aria-labelledby="hackathons-heading">
+  <h1 id="hackathons-heading">Hackathons</h1>
+
+  <p class="intro">
+    A collection of projects built through hackathons
+    and innovation challenges.
+  </p>
+
+  <nav class="hackathon-list" aria-label="Hackathon competitions">
+    {hackathons.map((hackathon) => (
+      <h2>
+        <a href={`/hackathons/${hackathon.slug}/`}>
+          {hackathon.name}
+        </a>
+      </h2>
+    ))}
+  </nav>
+</section>
+
+<style>
+  .hackathons {
+    padding-block: var(--space-12);
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+  }
+
+  .intro {
+    color: var(--muted);
+    margin-top: var(--space-4);
+    max-width: 560px;
+  }
+
+  .hackathon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

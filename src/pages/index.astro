@@ -57,6 +57,22 @@ import Header from "../components/Header.astro";
         </a>
       </div>
     </section>
+
+    <nav class="page-navigation" aria-label="Portfolio navigation">
+      <a href="/about/">About</a>
+      <span aria-hidden="true">/</span>
+
+      <a href="/projects/">Projects</a>
+      <span aria-hidden="true">/</span>
+
+      <a href="/hackathons/">Hackathons</a>
+      <span aria-hidden="true">/</span>
+
+      <a href="/research/">Research</a>
+      <span aria-hidden="true">/</span>
+
+      <a href="/writing/">Writing</a>
+    </nav>
   </main>
 </BaseLayout>
 
@@ -91,6 +107,24 @@ import Header from "../components/Header.astro";
   }
 
   .links a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .page-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-block: var(--space-6);
+  }
+
+  .page-navigation span {
+    color: var(--muted);
+    user-select: none;
+  }
+
+  .page-navigation a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }

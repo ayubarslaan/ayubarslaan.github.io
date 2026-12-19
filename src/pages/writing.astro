@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+---
+
+<BaseLayout title="Writing — Mohd Arslaan Ayub">
+  <Header />
+
+  <main class="container">
+    <section class="writing">
+      <h1>Writing</h1>
+      <p>Writing...</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .writing {
+    padding-block: var(--space-12);
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+  }
+
+  p {
+    color: var(--muted);
+    margin-top: var(--space-4);
+  }
+</style>

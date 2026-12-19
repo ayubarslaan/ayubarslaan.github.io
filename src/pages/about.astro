@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+---
+
+<BaseLayout title="About — Mohd Arslaan Ayub">
+  <Header />
+
+  <main class="container">
+    <section class="about">
+      <h1>About</h1>
+
+      <p>
+        I'm Mohd Arslaan Ayub, a final-year student exploring
+        Software Engineering and AI Engineering.
+      </p>
+
+      <p>
+        My interests include AI agents, agentic systems,
+        machine learning, and software architecture.
+      </p>
+
+      <p>
+        Currently, I'm learning, building, and exploring
+        research opportunities.
+      </p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-block: var(--space-12);
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+  }
+
+  p {
+    margin-top: var(--space-4);
+    max-width: 560px;
+    color: var(--muted);
+  }
+</style>

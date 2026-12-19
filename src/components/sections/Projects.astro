@@ -1,0 +1,108 @@
+---
+import { projects } from "../../data/projects";
+
+const statusLabels = {
+  live: "Live",
+  "in-development": "In development",
+  completed: "Completed",
+};
+---
+
+<section class="projects" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Selected Projects</h2>
+
+  <div class="project-list">
+    {projects.map((project) => (
+      <article class="project">
+        <div class="project-header">
+          <h3>{project.title}</h3>
+          <span class="status">
+            {statusLabels[project.status]}
+          </span>
+        </div>
+
+        <p>{project.description}</p>
+
+        <p class="technologies">
+          {project.technologies.join(" · ")}
+        </p>
+
+        {(project.repository || project.website) && (
+          <div class="project-links">
+            {project.repository && (
+              <a
+                href={project.repository}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Source ↗
+              </a>
+            )}
+
+            {project.website && (
+              <a
+                href={project.website}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Website ↗
+              </a>
+            )}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .projects {
+    margin-top: 48px;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .project-list {
+    display: grid;
+    gap: 28px;
+  }
+
+  .project-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .status {
+    font-size: 0.75rem;
+    opacity: 0.75;
+  }
+
+  p {
+    margin: 6px 0;
+  }
+
+  .technologies {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+  }
+</style>

@@ -1,33 +1,47 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
+
+const articles = [
+  {
+    title: "2026: Exploring Agentic AI Beyond the Hype",
+    date: "2026-12-19",
+    description: "Reflections on exploring agentic AI and the engineering behind intelligent systems.",
+    topic: "Agentic AI",
+    url: "https://medium.com/@ayubarslaan/2026-exploring-agentic-ai-beyond-the-hype-0c3ee4e59e34",
+  },
+];
 ---
 
-<BaseLayout title="Writing — Mohd Arslaan Ayub">
+<BaseLayout title="Writing — Mohd Arslaan Ayub" description="Notes on software engineering, AI systems, and learning by building.">
   <Header />
-
-  <main class="container">
-    <section class="writing">
-      <h1>Writing</h1>
-      <p>Writing...</p>
+  <main class="container writing">
+    <h1>Writing</h1>
+    <p class="intro">Notes on software engineering, AI systems, and what I learn by building them.</p>
+    <section aria-labelledby="articles-heading">
+      <h2 id="articles-heading">Articles</h2>
+      {articles.map((article) => (
+        <article>
+          <div class="meta"><time datetime={article.date}>Dec 19, 2026</time><span>{article.topic}</span></div>
+          <h3><a href={article.url}>{article.title} <span aria-hidden="true">↗</span></a></h3>
+          <p>{article.description}</p>
+          <span class="source">Published on Medium</span>
+        </article>
+      ))}
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  .writing {
-    padding-block: var(--space-12);
-  }
-
-  h1 {
-    font-size: clamp(28px, 5vw, 36px);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 1.2;
-  }
-
-  p {
-    color: var(--muted);
-    margin-top: var(--space-4);
-  }
+  .writing { padding-block: var(--space-12); }
+  h1 { font-size: clamp(28px, 5vw, 36px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.2; }
+  .intro { color: var(--muted); margin-top: var(--space-4); max-width: 560px; }
+  section { margin-top: var(--space-12); }
+  h2 { font-size: 1rem; font-weight: 600; }
+  article { border-top: 1px solid var(--border); padding-block: var(--space-6); margin-top: var(--space-4); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: .85rem; }
+  h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; margin-top: var(--space-2); letter-spacing: -.025em; }
+  h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  article p { margin-top: var(--space-2); }
+  .source { display: block; color: var(--muted); font-size: .85rem; margin-top: var(--space-2); }
 </style>

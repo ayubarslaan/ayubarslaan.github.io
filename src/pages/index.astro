@@ -15,8 +15,8 @@ import Header from "../components/Header.astro";
       </p>
 
       <p class="description">
-        Exploring software systems, artificial intelligence,
-        AI agents, and machine learning.
+        Exploring software systems, AI agent architectures,
+        and the engineering behind reliable AI applications.
       </p>
 
       <div class="links">
@@ -59,19 +59,15 @@ import Header from "../components/Header.astro";
     </section>
 
     <nav class="page-navigation" aria-label="Portfolio navigation">
-      <a href="/about/">About</a>
-      <span aria-hidden="true">/</span>
+      <a href="/about/">About <span aria-hidden="true">→</span></a>
 
-      <a href="/projects/">Projects</a>
-      <span aria-hidden="true">/</span>
+      <a href="/projects/">Projects <span aria-hidden="true">→</span></a>
 
-      <a href="/hackathons/">Hackathons</a>
-      <span aria-hidden="true">/</span>
+      <a href="/hackathons/">Hackathons <span aria-hidden="true">→</span></a>
 
-      <a href="/research/">Research</a>
-      <span aria-hidden="true">/</span>
+      <a href="/research/">Research <span aria-hidden="true">→</span></a>
 
-      <a href="/writing/">Writing</a>
+      <a href="/writing/">Writing <span aria-hidden="true">→</span></a>
     </nav>
   </main>
 </BaseLayout>
@@ -122,6 +118,15 @@ import Header from "../components/Header.astro";
   .page-navigation span {
     color: var(--muted);
     user-select: none;
+  }
+
+  .page-navigation a {
+    white-space: nowrap;
+  }
+
+  .page-navigation a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
 
   .page-navigation a:hover {
